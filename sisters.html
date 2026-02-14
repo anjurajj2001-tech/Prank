@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Important Question 💸</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom, #fff5cc, #ffe066);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 150px;
+            font-size: 40px;
+            color: #cc9900;
+        }
+
+        .buttons {
+            margin-top: 40px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 20px;
+            margin: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            position: absolute;
+        }
+
+        /* 💸 Floating Money */
+        .money {
+            position: fixed;
+            bottom: -30px;
+            font-size: 25px;
+            animation: floatUp 4s linear forwards;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Are you giving me 5000 rupees? 💸😏</h1>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClicked()">Yes 💰</button>
+        <button id="noBtn">No 😤</button>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+
+        function moveNoButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth;
+            const maxY = window.innerHeight - noBtn.offsetHeight;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        noBtn.addEventListener("mouseover", moveNoButton);
+
+        function yesClicked() {
+            document.body.innerHTML = `
+                <h1 style="margin-top:200px; font-size:45px; color:#cc9900;">
+                    HAHAHA 😎💸<br>
+                    Transfer the money immediately!<br>
+                    UPI ID sending soon 😌
+                </h1>
+            `;
+        }
+
+        function createMoney() {
+            const money = document.createElement("div");
+            money.className = "money";
+            money.innerHTML = "💸";
+
+            money.style.left = Math.random() * window.innerWidth + "px";
+
+            document.body.appendChild(money);
+
+            setTimeout(() => {
+                money.remove();
+            }, 4000);
+        }
+
+        setInterval(createMoney, 400);
+    </script>
+
+</body>
+</html>
